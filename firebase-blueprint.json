@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private reader profile storing annual reading goal and display name.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Authenticated Firebase user ID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Reader display name.",
+          "maxLength": 120
+        },
+        "readingGoal": {
+          "type": "integer",
+          "description": "Annual book reading goal between 1 and 500."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last updated timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "readingGoal", "createdAt", "updatedAt"]
+    },
+    "BookEntry": {
+      "title": "BookEntry",
+      "description": "A book tracked on the user's Have Read or Want to Read shelf with rating and review.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase user ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Book title.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "author": {
+          "type": "string",
+          "description": "Author name(s).",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "description": "Shelf status for the book.",
+          "enum": ["read", "want_to_read"]
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating from 0 (unrated) to 5."
+        },
+        "review": {
+          "type": "string",
+          "description": "Personal written review and reflections.",
+          "maxLength": 5000
+        },
+        "favoriteQuote": {
+          "type": "string",
+          "description": "Memorable passage or quote from the book.",
+          "maxLength": 1000
+        },
+        "genres": {
+          "type": "array",
+          "description": "Up to 8 genre or subject tags."
+        },
+        "publishedYear": {
+          "type": "integer",
+          "description": "Original publication year, or 0 if unknown."
+        },
+        "pageCount": {
+          "type": "integer",
+          "description": "Approximate page count, or 0 if unknown."
+        },
+        "coverUrl": {
+          "type": "string",
+          "description": "Optional cover artwork path or URL.",
+          "maxLength": 500
+        },
+        "openLibraryKey": {
+          "type": "string",
+          "description": "External Open Library work key or empty string for custom entries.",
+          "maxLength": 120
+        },
+        "dateFinished": {
+          "type": "string",
+          "description": "ISO date string (YYYY-MM-DD) when finished, or empty string.",
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "author",
+        "status",
+        "rating",
+        "review",
+        "favoriteQuote",
+        "genres",
+        "publishedYear",
+        "pageCount",
+        "coverUrl",
+        "openLibraryKey",
+        "dateFinished",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private profile document for each authenticated reader."
+    },
+    "/users/{userId}/books/{bookId}": {
+      "schema": {
+        "$ref": "#/entities/BookEntry"
+      },
+      "description": "Personal reading shelf books, ratings, and reviews owned by userId."
+    }
+  }
+}

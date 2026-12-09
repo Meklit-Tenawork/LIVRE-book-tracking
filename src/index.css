@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "EB Garamond", Garamond, Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "EB Garamond", Garamond, Georgia, Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    font-size: 20px;
+    scroll-behavior: smooth;
+    background-color: #f6efe7;
+    color: #231a16;
+    font-family: var(--font-serif);
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #f6efe7;
+    color: #231a16;
+    font-family: var(--font-serif);
+    line-height: 1.62;
+    min-height: 100vh;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  #root {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, textarea, select {
+    font-family: var(--font-serif);
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

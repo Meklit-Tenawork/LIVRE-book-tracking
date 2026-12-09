@@ -1,0 +1,6 @@
+{
+  "name": "Vellum — Personal Reading Library",
+  "description": "Track books you have read and want to read with ratings, written reviews, book search, and personalized recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
